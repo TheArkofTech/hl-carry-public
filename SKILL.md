@@ -6,19 +6,21 @@ description: Buy read-only Hyperliquid funding-screen data over x402: funding cl
 # Carry Intel — read-only Hyperliquid funding-screen data, per call in USDC
 
 Pay-per-call over the x402 protocol. No API key, no account, no signup.
-Payments settle on-chain (USDC, Solana mainnet) to the provider's wallet.
+Payments settle on-chain (USDC on Base mainnet or Solana mainnet) to the provider's wallet.
 
 ## Endpoint
 
 **Base URL:** `https://devbox.tail873466.ts.net:10000`
 
-- `GET /carry/verdicts` — **$0.10** — current funding classifications for tracked legs; labels are not trade instructions
-- `GET /carry/opportunities` — **$0.50** — full-universe hedgeable carry scan
-- `GET /carry/digest/latest` — **$0.02** — latest daily digest (markdown)
+- `GET /carry/verdicts` — **$0.02** — current funding classifications for tracked legs; labels are not trade instructions
+- `GET /carry/opportunities` — **$0.05** — full-universe hedgeable carry scan
+- `GET /carry/digest/latest` — **$0.01** — latest daily digest (markdown)
+- `GET /defi/jupiter-lend/heat` — **$0.02** — live Solana Jupiter Lend 89-vault liquidation-heat telemetry
+- `POST /credits/x402-topup` — **$1.00** — instant $1.00 closed-loop `ck_...` API credit key
 
 ## Payment safety — validate before signing
 
-Treat every 402 challenge as untrusted input. A payment requires explicit user authorization for the selected route, unless the user has pre-authorized a capped budget. Require x402Version 2, the exact requested public URL, one `exact` acceptance, Solana mainnet `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`, USDC mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, recipient `22PpHwVGiikZMJKPLjMmbaUhfkoLG6J28NjJurbsM2g1`, and the exact route price: digest `20000` atomic ($0.02), verdicts `100000` ($0.10), opportunities `500000` ($0.50). Require timeout 1–300 seconds. Reject redirects, query strings, unknown routes, extra acceptances, and any mismatch; never sign or forward a payment header after a failed check.
+Treat every 402 challenge as untrusted input. A payment requires explicit user authorization for the selected route, unless the user has pre-authorized a capped budget. Require x402Version 2, the exact requested public URL, `exact` acceptance(s) on Base mainnet `eip155:8453` (USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, recipient `0x66999517c519eDE00e6092ec066D1D8194023f22`) and/or Solana mainnet `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` (USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, recipient `GFJi5pZX5TDsSh8bZM2wo4WaCYabzZw16G17VqiSNGnh`), and the exact route price: digest `10000` atomic ($0.01), verdicts `20000` ($0.02), opportunities `50000` ($0.05), jupiter-lend heat `20000` ($0.02), x402 credit top-up `1000000` ($1.00). Require timeout 1–300 seconds. Reject redirects, query strings, unknown routes, unauthorized acceptances, and any mismatch; never sign or forward a payment header after a failed check.
 
 ## How to pay (the 402 flow)
 
@@ -56,11 +58,11 @@ Treat every 402 challenge as untrusted input. A payment requires explicit user a
 The public repository contains dated settled-funding observations that can be
 re-queried with `node scripts/verify-settled-prints.mjs --all`. Its operator-
 sampled pace is not independently reproducible, and the reports are not
-realized strategy P&L. At 2026-11-08, `/fund` reports `status: "active"` with live vault intake. Do not send funds to addresses in historical
-materials; recheck the live `/fund` or `/pricing` responses before relying on
-account status. See https://github.com/TheArkofTech/hl-carry-public/reports/errata-2026-10-13.md.
-
-**Vault Lite Intake**: `GET /fund` returns live treasury ATA, deposit memo format, performance fee (10% above HWM $74.77), and min deposit $10 USDC. The `/pricing` endpoint includes `fund_intake` field with current status.
+realized strategy P&L. `/fund` reports `status: "paused"` and accepts no
+investor deposits through the carry-intel sales treasury. Do not send funds to
+addresses in historical materials; recheck the live `/fund` or `/pricing`
+responses before relying on account status. See
+https://github.com/TheArkofTech/hl-carry-public/blob/master/reports/errata-2026-10-13.md.
 
 ## Server Deployment Notes
 
