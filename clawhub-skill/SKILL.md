@@ -38,7 +38,7 @@ Payments settle on-chain (USDC on Base mainnet or Solana mainnet). Listed in the
 The same API is a remote MCP server. One line in any MCP client config:
 
 ```json
-{"mcpServers":{"carry-intel":{"url":"https://devbox.tail873466.ts.net:10000/mcp"}}}
+{"mcpServers":{"carry-intel":{"url":"https://api.defi402.xyz/mcp"}}}
 ```
 
 `tools/list` is free. Tools: `carry_free_sample` (free), `carry_claim_credits` (free), `carry_digest` ($0.01), `carry_verdicts` ($0.02), `jupiter_lend_heat` ($0.02), `carry_opportunities` ($0.05) — paid tools return the x402 challenge (or accept a prepaid `ck_...` credit key); complete payment and retry.
@@ -48,7 +48,7 @@ The same API is a remote MCP server. One line in any MCP client config:
 For a visual opportunity scan, connect to the separate Streamable HTTP MCP App:
 
 ```json
-{"mcpServers":{"carry-console":{"url":"https://devbox.tail873466.ts.net:10000/mcp/carry-console"}}}
+{"mcpServers":{"carry-console":{"url":"https://api.defi402.xyz/mcp/carry-console"}}}
 ```
 
 The `carry_opportunities_ui` tool returns the Console UI for the same $0.05 scan. Tool/resource discovery is free. The current tool schema accepts only a `ui_refresh` interaction; payment authorization travels through the HTTP `PAYMENT-SIGNATURE` header, never tool arguments. The app does not sign payments or execute trades.
