@@ -90,7 +90,7 @@ async function main() {
   'ClawHub skill must distinguish funding observations from positions, returns, and paused investor intake');
   check('README labels marketplace billing separately', /direct x402/i.test(readme) && /12%/i.test(readme), 'README must distinguish MCPRush fees from direct x402 charges');
   check('read-only MCP Console is accurately disclosed',
-    ['/mcp/carry-console', 'carry_opportunities_ui', '$0.50', 'ui_refresh', 'PAYMENT-SIGNATURE', 'never tool arguments', 'does not sign payments or execute trades']
+    ['/mcp/carry-console', 'carry_opportunities_ui', '$0.05', 'ui_refresh', 'PAYMENT-SIGNATURE', 'never tool arguments', 'does not sign payments or execute trades']
       .every((term) => readme.includes(term) && clawhubSkill.includes(term)),
     'README and ClawHub skill must describe the same visual scan, price, and non-execution boundary');
   check('vault pitch active', /ACTIVE/i.test(pitch) && /intake_status: active/i.test(pitch) && !/Do not send funds/i.test(pitch),

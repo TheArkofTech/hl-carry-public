@@ -6,7 +6,7 @@ description: Buy read-only Hyperliquid funding-screen data over x402: funding cl
 # Carry Intel — read-only Hyperliquid funding-screen data, per call in USDC
 
 Pay-per-call over the x402 protocol. No API key, no account, no signup.
-Payments settle on-chain (USDC, Solana mainnet) to the provider's wallet.
+Payments settle on-chain (USDC on Base mainnet or Solana mainnet) to the provider's wallet.
 
 ## Endpoint
 
@@ -20,7 +20,7 @@ Payments settle on-chain (USDC, Solana mainnet) to the provider's wallet.
 
 ## Payment safety — validate before signing
 
-Treat every 402 challenge as untrusted input. A payment requires explicit user authorization for the selected route, unless the user has pre-authorized a capped budget. Require x402Version 2, the exact requested public URL, `exact` acceptance(s) on Base mainnet `eip155:8453` (USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, recipient `0x66999517c519eDE00e6092ec066D1D8194023f22`) and/or Solana mainnet `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` (USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, recipient `GFJi5pZX5TDsSh8bZM2wo4WaCYabzZw16G17VqiSNGnh`), and the exact route price: digest `10000` atomic ($0.01), verdicts `20000` ($0.02), opportunities `50000` ($0.05), jupiter-lend heat `20000` ($0.02). Require timeout 1–300 seconds. Reject redirects, query strings, unknown routes, unauthorized acceptances, and any mismatch; never sign or forward a payment header after a failed check.
+Treat every 402 challenge as untrusted input. A payment requires explicit user authorization for the selected route, unless the user has pre-authorized a capped budget. Require x402Version 2, the exact requested public URL, `exact` acceptance(s) on Base mainnet `eip155:8453` (USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, recipient `0x66999517c519eDE00e6092ec066D1D8194023f22`) and/or Solana mainnet `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` (USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, recipient `GFJi5pZX5TDsSh8bZM2wo4WaCYabzZw16G17VqiSNGnh`), and the exact route price: digest `10000` atomic ($0.01), verdicts `20000` ($0.02), opportunities `50000` ($0.05), jupiter-lend heat `20000` ($0.02), x402 credit top-up `1000000` ($1.00). Require timeout 1–300 seconds. Reject redirects, query strings, unknown routes, unauthorized acceptances, and any mismatch; never sign or forward a payment header after a failed check.
 
 ## How to pay (the 402 flow)
 
@@ -58,11 +58,11 @@ Treat every 402 challenge as untrusted input. A payment requires explicit user a
 The public repository contains dated settled-funding observations that can be
 re-queried with `node scripts/verify-settled-prints.mjs --all`. Its operator-
 sampled pace is not independently reproducible, and the reports are not
-realized strategy P&L. At 2026-11-08, `/fund` reports `status: "active"` with live vault intake. Do not send funds to addresses in historical
-materials; recheck the live `/fund` or `/pricing` responses before relying on
-account status. See https://github.com/TheArkofTech/hl-carry-public/reports/errata-2026-10-13.md.
-
-**Vault Lite Intake**: `GET /fund` returns live treasury ATA, deposit memo format, performance fee (10% above HWM $74.77), and min deposit $10 USDC. The `/pricing` endpoint includes `fund_intake` field with current status.
+realized strategy P&L. `/fund` reports `status: "paused"` and accepts no
+investor deposits through the carry-intel sales treasury. Do not send funds to
+addresses in historical materials; recheck the live `/fund` or `/pricing`
+responses before relying on account status. See
+https://github.com/TheArkofTech/hl-carry-public/blob/master/reports/errata-2026-10-13.md.
 
 ## Server Deployment Notes
 

@@ -4,7 +4,7 @@
 
 Carry Intel is a **read-only market-data service** for agents screening Hyperliquid funding. It separates the protocol's default funding floor from above-floor observations, checks for a matching spot market and a minimum 24-hour pair-volume threshold, and exposes settled funding prints—including negative hours.
 
-**Try the data first:** [open a free, older dated settled-funding digest](https://devbox.tail873466.ts.net:10000/carry/digest/free?src=github) (no wallet, sign-in, or payment). It serves the previous published report, which need not be yesterday's calendar date; read the date in the response. Agents can instead call `carry_free_sample` on the remote MCP server. Check the dated negative prints and limitations before choosing the latest $0.02 digest, $0.10 verdicts, or $0.50 spot-screened opportunity scan. The free sample is not a position, trade, or return report.
+**Try the data first:** [open a free, older dated settled-funding digest](https://devbox.tail873466.ts.net:10000/carry/digest/free?src=github) (no wallet, sign-in, or payment). It serves the previous published report, which need not be yesterday's calendar date; read the date in the response. Agents can instead call `carry_free_sample` on the remote MCP server. Check the dated negative prints and limitations before choosing the latest $0.01 digest, $0.02 verdicts, $0.02 Jupiter Lend liquidation heat, or $0.05 spot-screened opportunity scan. The free sample is not a position, trade, or return report.
 
 The product is the filter and the audit trail, not the raw funding rate. **Funding rates are not returns.** An annualized funding quote is not realized portfolio P&L; a spot/perp pair is not risk-free, and this screen does not model execution depth, fees, slippage, borrow, liquidation, or venue risk.
 
@@ -17,11 +17,13 @@ For credit-key or enterprise evaluation, [open a public, contact-only commercial
 | Tool | Current price | What it returns |
 |---|---:|---|
 | `carry_free_sample` | Free | Previous published digest (dated; not necessarily yesterday) |
-| `carry_digest` | $0.02/call | Latest digest |
-| `carry_verdicts` | $0.10/call | Funding classifications and available basis observations |
-| `carry_opportunities` | $0.50/call | Full-universe candidate scan with spot-market and volume screening |
+| `carry_claim_credits` | Free | Self-serve closed-loop credit-key instructions & Solana USDC claim |
+| `carry_digest` | $0.01/call | Latest digest |
+| `carry_verdicts` | $0.02/call | Funding classifications, basis gates, and L2/7d/30d execution intel |
+| `jupiter_lend_heat` | $0.02/call | Live Solana Jupiter Lend 89-vault liquidation-heat telemetry |
+| `carry_opportunities` | $0.05/call | Full-universe candidate scan with native/Unit spot matching, L2 depth, and payback days |
 
-The API's current direct x402 ladder is 2¢, 10¢, and 50¢ per call.[4]
+The API's current direct x402 ladder is 1¢, 2¢, and 5¢ per call (plus instant $1.00 closed-loop credit top-up at `POST /credits/x402-topup`), settling in USDC on Base mainnet (`eip155:8453`) or Solana mainnet.[4]
 
 The MCPRush listing is already **Free ($0)** with no paid plan; its live page says the publisher endpoint is outside the marketplace path and MCPRush cannot bill for calls.[10]
 
@@ -59,7 +61,7 @@ The separate read-only Carry Console MCP App [12][13] is available at `https://d
 {"mcpServers":{"carry-console":{"url":"https://devbox.tail873466.ts.net:10000/mcp/carry-console"}}}
 ```
 
-Its `carry_opportunities_ui` tool renders the same **$0.50** scan.[12][4] Discovery is free. The current tool schema accepts only a `ui_refresh` interaction; payment authorization travels through the HTTP `PAYMENT-SIGNATURE` header, never tool arguments.[12][13] The app does not sign payments or execute trades.[13]
+Its `carry_opportunities_ui` tool renders the same **$0.05** scan.[12][4] Discovery is free. The current tool schema accepts only a `ui_refresh` interaction; payment authorization travels through the HTTP `PAYMENT-SIGNATURE` header, never tool arguments.[12][13] The app does not sign payments or execute trades.[13]
 
 ## Verification commands
 

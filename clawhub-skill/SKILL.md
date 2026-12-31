@@ -13,7 +13,7 @@ metadata:
 # Carry Intel - read-only Hyperliquid funding-screen data, per call in USDC
 
 Pay-per-call over the x402 protocol (HTTP 402 + PAYMENT-SIGNATURE retry). No API key, no account, no signup.
-Payments settle on-chain (USDC, Solana mainnet). Listed in the Coinbase CDP Bazaar.
+Payments settle on-chain (USDC on Base mainnet or Solana mainnet). Listed in the Coinbase CDP Bazaar.
 
 ## Why this one
 
@@ -41,9 +41,7 @@ The same API is a remote MCP server. One line in any MCP client config:
 {"mcpServers":{"carry-intel":{"url":"https://devbox.tail873466.ts.net:10000/mcp"}}}
 ```
 
-`tools/list` is free. Tools: `carry_free_sample` (free), `carry_verdicts` ($0.10),
-`carry_opportunities` ($0.50), `carry_digest` ($0.02) — paid tools return the x402
-challenge; complete payment and retry.
+`tools/list` is free. Tools: `carry_free_sample` (free), `carry_claim_credits` (free), `carry_digest` ($0.01), `carry_verdicts` ($0.02), `jupiter_lend_heat` ($0.02), `carry_opportunities` ($0.05) — paid tools return the x402 challenge (or accept a prepaid `ck_...` credit key); complete payment and retry.
 
 ### Read-only Carry Console MCP App
 
@@ -53,7 +51,7 @@ For a visual opportunity scan, connect to the separate Streamable HTTP MCP App:
 {"mcpServers":{"carry-console":{"url":"https://devbox.tail873466.ts.net:10000/mcp/carry-console"}}}
 ```
 
-The `carry_opportunities_ui` tool returns the Console UI for the same $0.50 scan. Tool/resource discovery is free. The current tool schema accepts only a `ui_refresh` interaction; payment authorization travels through the HTTP `PAYMENT-SIGNATURE` header, never tool arguments. The app does not sign payments or execute trades.
+The `carry_opportunities_ui` tool returns the Console UI for the same $0.05 scan. Tool/resource discovery is free. The current tool schema accepts only a `ui_refresh` interaction; payment authorization travels through the HTTP `PAYMENT-SIGNATURE` header, never tool arguments. The app does not sign payments or execute trades.
 
 ## Payment safety — mandatory before signing
 
@@ -78,7 +76,7 @@ Abort without signing on any mismatch, missing field, unknown route, or redirect
 
 The production reference client enforces these checks in `carry-client.mjs` before it signs. The remote MCP endpoint sends requests and tool arguments to an external service; do not include secrets, private keys, or unrelated confidential context. Use least-privilege data only.
 
-USDC mint: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (Solana mainnet).
+USDC assets: Base mainnet `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (`eip155:8453`) and Solana mainnet `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
 ## Response shape (verdicts)
 
