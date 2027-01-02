@@ -1,6 +1,6 @@
 # Verification boundaries
 
-Carry Intel sells a read-only screen over public Hyperliquid data. This repository is useful only if its claims stay narrower than its evidence.
+Carry Intel sells a read-only screen over public Hyperliquid, Base lending, and Solana Jupiter Lend data. This repository is useful only if its claims stay narrower than its evidence.
 
 ## What can be reproduced
 
@@ -28,18 +28,18 @@ The verifier makes unauthenticated public API requests. It does not access a wal
 The live `/verify` endpoint re-queries public Hyperliquid and Solana APIs. At `2026-10-15T13:46:15.370Z`, it returned the claim “No open Hyperliquid perp positions were returned for the operator address at verification time” with an empty `live_now.perp_positions` list.[5] This is a time-bounded account snapshot; the response caveat says it does not verify a carry strategy, trades, or returns. The live `/mcp` `tools/list` now describes verdicts as read-only and says positions, trades, and returns are not verified.[11] The API correction merged as x402-carry-api PR #3 (`16f8301`). Re-run `/verify` before relying on later account-state claims:
 
 ```sh
-curl -fsS https://devbox.tail873466.ts.net:10000/verify
+curl -fsS https://api.defi402.xyz/verify
 ```
 
-The current `/pricing` response offers data-access tiers at $0.10 for verdicts, $0.50 for the opportunities scan, and $0.02 for the latest digest; `fund_intake.status` is `paused`. `/fund` returns paused status and accepts no investor deposits.[4][5] The live tool descriptions and these funding boundaries were read back after PR #3 deployed. These endpoints are dynamic; a prior snapshot does not prove later positions or returns. The MCPRush listing is an independent surface: its short description, prices, and tool override are current, but its long rich-text description still contains stale `/verify` and `/pricing` warnings; see [the listing read-back](mcprush-listing-copy.md).
+The current `/pricing` response offers **22 paid routes (`$0.002–$0.85`)** including `$0.01` for the latest digest, `$0.01` for verdicts, `$0.01` for Jupiter Lend heat, and `$0.03` for the opportunities scan (plus subscriptions such as **Carry Watch `$29/mo`** via Apple Pay / Debit Card or Base/Solana USDC); `fund_intake.status` is `paused`. `/fund` returns paused status and accepts no investor deposits.[4][5] The live tool descriptions and these funding boundaries were read back after PR #3 deployed. These endpoints are dynamic; a prior snapshot does not prove later positions or returns. The MCPRush listing is an independent surface whose long rich-text description still contains stale `/verify` and `/pricing` warnings; see [the listing read-back](mcprush-listing-copy.md).
 
 ## Licensing
 
-This repository has no root `LICENSE` file. Public visibility does not grant a reuse license. Paid API responses are governed by the live [Carry-Intel Proprietary Data License](https://devbox.tail873466.ts.net:10000/license). Hyperliquid's raw funding facts remain independently retrievable from its public API.
+This repository has no root `LICENSE` file. Public visibility does not grant a reuse license. Paid API responses are governed by the live [Carry-Intel Proprietary Data License](https://api.defi402.xyz/license). Hyperliquid's raw funding facts remain independently retrievable from its public API.
 
 ## Sources
 
-[4] https://devbox.tail873466.ts.net:10000/pricing
-[5] https://devbox.tail873466.ts.net:10000/verify
+[4] https://api.defi402.xyz/pricing
+[5] https://api.defi402.xyz/verify
 [7] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals
-[11] https://devbox.tail873466.ts.net:10000/mcp
+[11] https://api.defi402.xyz/mcp

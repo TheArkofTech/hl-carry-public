@@ -59,7 +59,7 @@ test('public README and ClawHub skill document the read-only Console MCP App con
   for (const content of [readme, skill]) {
     assert.match(content, /\/mcp\/carry-console/);
     assert.match(content, /carry_opportunities_ui/);
-    assert.match(content, /\$0\.05/);
+    assert.match(content, /\$0\.03/);
     assert.match(content, /ui_refresh/);
     assert.match(content, /PAYMENT-SIGNATURE/);
     assert.match(content, /never tool arguments/i);
